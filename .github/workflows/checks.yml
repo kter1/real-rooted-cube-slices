@@ -14,8 +14,10 @@ jobs:
     name: Python checks (current commit)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: 2-8 coordinates (verify.py)
@@ -29,14 +31,17 @@ jobs:
     name: Python checks (archived v1.0.0)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: v1.0.0
-      - uses: actions/setup-python@v5
+          ref: refs/tags/v1.0.0
+          persist-credentials: false
+      - name: Confirm the original v1.0.0 commit
+        run: |
+          git log -1 --format='%H %s'
+          test "$(git rev-parse HEAD)" = "9dc4cea6f69d8f572166be00566ccdaa47b8a991"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Confirm the tagged commit
-        run: test "$(git rev-parse HEAD)" = "$(git rev-parse 'v1.0.0^{commit}')" && git log -1 --format='%H %s'
       - name: 2-8 coordinates (verify.py)
         run: python3 -B verify.py
       - name: Independent audit (audit.py)
