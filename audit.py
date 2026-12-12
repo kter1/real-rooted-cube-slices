@@ -14,6 +14,9 @@ Checks, each by a method different from the one verify.py uses:
     proof: the bound itself is proved in README.md.
  4. Real roots: exact Sturm-sequence root counts on random (n, r, k),
     including very large r, independent of the Hankel/Hermite method.
+ 5. Simple zeros (supports a README remark; not part of the Lean proof):
+    the isolated slices' leading minors are strictly positive except at
+    (4,1,2), and an exact gcd(H, H') test finds no other repeated zero.
 
 The region layout in build() is copied from verify.main; keep them in sync.
 """
@@ -294,6 +297,34 @@ def check_sturm(samples=400, seed=1):
           f"repeated roots only at {sorted(repeated)}; boundary points OK")
 
 
+# ---------- 5. Simple zeros ----------
+def check_simple(R=30):
+    # On the families, verify.py already proves every leading minor strictly
+    # positive. Here: the isolated slices, then an exact repeated-zero test.
+    zero_minor = []
+    for n in range(2, 9):
+        _, pts = build(n)
+        for r, k in pts:
+            matrix = V.hermite(strip(V.coefficients(n, r, k, k // r)))
+            minors = [V.determinant([row[:s] for row in matrix[:s]]) for s in range(1, len(matrix) + 1)]
+            assert all(m >= 0 for m in minors), ("negative minor", n, r, k, minors)
+            if not all(m > 0 for m in minors):
+                zero_minor.append((n, r, k))
+    assert zero_minor == [(4, 1, 2)], zero_minor
+    repeated, total = [], 0
+    for n in range(2, 9):
+        for r in range(1, R + 1):
+            for k in range(1, n * r):
+                kk = min(k, n * r - k)
+                h = strip(V.coefficients(n, r, kk, (kk - 1) // r))
+                total += 1
+                if len(squarefree(h)) != len(h):
+                    repeated.append((n, r, k))
+    assert repeated == [(4, 1, 2)], repeated
+    print(f"[5] simple zeros: isolated slices have strictly positive leading minors except (4,1,2); "
+          f"exact gcd(H, H') test on {total} slices (r<={R}) finds a repeated zero only at (4,1,2)")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without Python optimization so all checks execute.")
@@ -301,4 +332,5 @@ if __name__ == "__main__":
     check_coverage()
     check_degree()
     check_sturm()
+    check_simple()
     print("AUDIT PASS")

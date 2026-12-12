@@ -76,6 +76,14 @@ The Lean project in [`formal/`](formal/) proves the result from first principles
 - **No degree bound is needed.** Instead of sampling forward differences, the formalization expands each leading minor as an explicit polynomial in the family parameters. The kernel then checks that every monomial coefficient is nonnegative and the constant term is positive. It uses 27 families, one more than the Python certificate, because it splits the eight-coordinate third band at gap one.
 - **Trust.** All finite certificate checks use `decide +kernel`, with no `native_decide` and no `sorry`. `#print axioms hStar_roots_real` reports only `propext`, `Classical.choice`, and `Quot.sound`. Every module also passes an independent replay with `leanchecker`.
 
+## Simple zeros (not formally verified)
+
+Apart from the octahedron $`(n,r,k)=(4,1,2)`$, where $`H(t)=(1+t)^2`$, every zero of $`H`$ is simple. All zeros are negative, because the coefficients of $`H`$ are nonnegative and $`H(0)=1`$.
+
+On the infinite families, both certificates prove every leading minor strictly positive, so the Hermite matrix $`M`$ is positive definite. That forces the $`d`$ roots of $`Q`$ to be distinct. Otherwise the product of $`z-z_j`$ over the distinct roots, which has real coefficients because the roots are real, would have degree less than $`d`$. Its coefficient vector $`v\ne0`$ would then give $`v^{\mathsf T}Mv=0`$. Distinct roots of $`Q`$ give distinct zeros of $`H`$. For the isolated slices, `audit.py` checks that all of them except $`(4,1,2)`$ have strictly positive leading minors after trimming. As a cross-check, an exact $`\gcd(H,H')`$ test on all 16,065 slices with $`r\le30`$ finds a repeated zero only at $`(4,1,2)`$.
+
+The Lean proof stops at real-rootedness and does not include this step.
+
 ## Reproduce the checks
 
 Run the Python certificate with the standard library:
@@ -86,13 +94,13 @@ python3 verify.py
 
 It checks 47,124 finite differences across 26 infinite families, plus 15 isolated slices. The eight-coordinate part checks 29,001 differences in six families and five isolated slices.
 
-An independent audit, also standard-library Python, takes about 10 seconds:
+An independent audit, also standard-library Python, takes about 20 seconds:
 
 ```sh
 python3 audit.py
 ```
 
-It compares the $`h^*`$ formula with direct lattice-point counts, confirms that the families and isolated slices cover every reflected parameter pair, and finds no forward differences above the degree bound on an enlarged grid. It also counts real roots with exact Sturm sequences on random slices with $`r`$ up to $`10^6`$. These checks support the proof but do not replace it.
+It compares the $`h^*`$ formula with direct lattice-point counts, confirms that the families and isolated slices cover every reflected parameter pair, and finds no forward differences above the degree bound on an enlarged grid. It also counts real roots with exact Sturm sequences on random slices with $`r`$ up to $`10^6`$, and checks the [simple-zeros remark](#simple-zeros-not-formally-verified). These checks support the proof but do not replace it.
 
 A standalone Lean checker, which predates the formal proof and needs no Mathlib, uses the standard Lean 4.31.0 distribution:
 
