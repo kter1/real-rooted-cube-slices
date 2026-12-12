@@ -1,0 +1,20 @@
+{
+  "title": "Real-rooted Ehrhart h*-polynomials of cube slices: a Lean formalization",
+  "description": "<p>Formal verification, in Lean 4 with Mathlib, of real-rootedness for the Ehrhart h*-polynomials of equal-bound cube slices {x ∈ [0, r]ⁿ : x₁ + ⋯ + xₙ = k}.</p><p>For every 2 ≤ n ≤ 18, every integer side length r ≥ 1 and every integer height 0 &lt; k &lt; nr, every zero of the h*-polynomial H is real and strictly negative. The zeros are simple except at (n, r, k) = (4, 1, 2), where H(t) = (1 + t)². Lean also proves the degree formula n − ⌈n / min(k, nr − k)⌉. The theorem is stated for actual lattice-point counts and depends only on Lean's standard axioms (propext, Classical.choice, Quot.sound).</p><p>To reproduce, run python3 -B formal/verify_all.py from the repository root. The README and docs/Research.md describe the proof, its verification and its overlap with prior work.</p><p>This AI-assisted work addresses a special case of the real-rootedness part of Ferroni and McGinnis's Conjecture 5.12 (Lattice points in slices of prisms, Canadian Journal of Mathematics, 2025).</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "kter1"
+    }
+  ],
+  "keywords": [
+    "Ehrhart theory",
+    "h*-polynomial",
+    "real-rootedness",
+    "lattice polytopes",
+    "hypersimplex",
+    "Lean 4",
+    "formal verification"
+  ],
+  "access_right": "open"
+}
