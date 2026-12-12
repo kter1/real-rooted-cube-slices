@@ -1,5 +1,6 @@
 # Real-rooted Ehrhart h* for cube slices
 
+[![Lean verification](https://github.com/kter1/real-rooted-cube-slices/actions/workflows/lean.yml/badge.svg)](https://github.com/kter1/real-rooted-cube-slices/actions/workflows/lean.yml)
 [![checks](https://github.com/kter1/real-rooted-cube-slices/actions/workflows/checks.yml/badge.svg)](https://github.com/kter1/real-rooted-cube-slices/actions/workflows/checks.yml)
 
 ## Result
