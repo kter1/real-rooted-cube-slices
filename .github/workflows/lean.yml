@@ -1,0 +1,67 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+    paths: ['formal/**', 'signs/**', 'audit.py', 'verify.py', '.github/workflows/lean.yml']
+  pull_request:
+    paths: ['formal/**', 'signs/**', 'audit.py', 'verify.py', '.github/workflows/lean.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the Lean toolchain manager
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Cache the pinned dependency downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/mathlib
+          key: mathlib-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('formal/lean-toolchain', 'formal/lake-manifest.json') }}
+      - name: Build all proof modules
+        working-directory: formal
+        run: |
+          lake exe cache get
+          lake build
+      - name: Audit certificates and replay each module
+        run: python3 -B formal/verify_all.py
+      - name: Summarize verification
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          from pathlib import Path
+          import json
+          p = Path('formal/.lake/verification-full.json')
+          if p.is_file():
+              r = json.loads(p.read_text())
+              print('Verification', r['status'])
+              print('Modules replayed', len(r.get('replayed', [])))
+              print('Seconds in verification step', r['seconds'])
+              for step in r['steps']:
+                  if not step['passed']:
+                      print('Failed step', step['name'])
+          else:
+              print('No verification report was produced.')
+          PY
