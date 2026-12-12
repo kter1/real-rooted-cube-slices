@@ -4,22 +4,22 @@
 
 ## Result
 
-For integers $2\le n\le18$, $r\ge1$ and $0<k<nr$, set
+For integers $`2\le n\le18`$, $`r\ge1`$ and $`0<k<nr`$, set
 
-$$
+```math
 P_{r,n,k}=\{x\in[0,r]^n:\textstyle\sum_i x_i=k\},\qquad s=\min(k,nr-k).
-$$
+```
 
-The Ehrhart numerator $H_{r,n,k}$ has **only strictly negative real zeros**.
-They are simple except at $(n,r,k)=(4,1,2)$, where $H(t)=(1+t)^2$.
-Its degree is $n-\lceil n/s\rceil$. In particular, $s=1$ gives the constant polynomial one.
+The Ehrhart numerator $`H_{r,n,k}`$ has **only strictly negative real zeros**.
+They are simple except at $`(n,r,k)=(4,1,2)`$, where $`H(t)=(1+t)^2`$.
+Its degree is $`n-\lceil n/s\rceil`$. In particular, $`s=1`$ gives the constant polynomial one.
 
 [The Lean theorem](formal/CubeFormal/Classification.lean) covers **every** common side
 length and admissible height in this coordinate range. It addresses a special case of the
 real-rootedness clause of [Ferroni–McGinnis, Conjecture 5.12](https://arxiv.org/html/2202.11808v2#S5.SS3).
 The general conjecture and unit-split interlacing remain outside its scope.
 
-[Mathematical note](docs/Research.md) · [Reviewer guide](formal/README.md) · [Verification report](docs/verification.json) · [Version history](CHANGELOG.md)
+[Mathematical note](docs/Research.md) · [Reviewer guide](formal/README.md) · [Two verification reports](formal/README.md#local-reproduction-record) · [Version history](CHANGELOG.md)
 
 Run the complete verification from the repository root.
 
@@ -29,7 +29,7 @@ python3 -B formal/verify_all.py
 
 **Status.** AI-assisted research awaiting specialist review. The [original v1.0.0 archive](https://doi.org/10.5281/zenodo.25129210)
 contains the formal proof through eight and the Python certificates for 9–18.
-The extended proof belongs to this source revision. No priority claim is made.
+Version 2.0.0 formally verifies the whole range. No priority claim is made.
 
 ## Proof
 
@@ -87,7 +87,7 @@ In each band $`1\le b<\lfloor n/2\rfloor`$, write $`k=br+s`$, $`1\le s\le r`$, a
 ## Formal proof
 
 [`slice_numerator_eq_series`](formal/CubeFormal/Result.lean) identifies the numerator with
-$(1-t)^n$ times the series of actual lattice counts. The combined statement is
+$`(1-t)^n`$ times the series of actual lattice counts. The combined statement is
 [`CubeSlices.Formal.cubeSliceClassification_le18`](formal/CubeFormal/Classification.lean).
 
 - **2–8.** The existing Hermite proof uses 27 affine families and 15 isolated representatives.
@@ -119,7 +119,7 @@ Instead of the Hermite matrix, the certificate tests signs on the negative axis.
 - **Sign tests.** Each family lies in one band, so each $`h_i`$ is a polynomial of total degree at most $`d`$ in $`x,y`$, so $`q^dH(-p/q)`$ is one too for a fixed test point $`-p/q`$. Each family carries $`d-1`$ test points $`t_1<\cdots<t_{d-1}<0`$. The forward-difference identity above proves $`h_d>0`$ and $`(-1)^{d-j}H(t_j)>0`$ for all $`x,y\ge0`$. With $`H(0)=1`$ and the sign $`(-1)^d`$ near $`-\infty`$, $`H`$ changes sign $`d`$ times on $`(-\infty,0)`$. Its $`d`$ zeros are therefore distinct and negative.
 - **Isolated slices** are counted directly and pass the same test at their actual degree.
 
-The Python replay covers 262 families and 815 isolated slices, and it checks 135,404 forward differences. Only the test points are stored, in [`signs/`](signs/). The replay rebuilds the case split from the rule above and recomputes everything else. It uses only the Python standard library and takes about three seconds:
+The Python replay covers 262 families and 815 isolated slices and checks 135,404 forward differences. The [witness files](signs/) store the test points and case data. The replay rebuilds the case split from the rule above and recomputes everything else. It uses only the Python standard library and takes about three seconds:
 
 ```sh
 python3 signs/replay.py
@@ -145,25 +145,18 @@ python3 audit.py
 
 It compares the $`h^*`$ formula with direct lattice-point counts, confirms that the families and isolated slices cover every reflected parameter pair, and finds no forward differences above the degree bound on an enlarged grid. It also counts real roots with exact Sturm sequences on random slices with $`r`$ up to $`10^6`$, and independently checks the [simple-zeros result](#simple-zeros). These checks support the proof but do not replace it.
 
-A standalone Lean checker, which predates the formal proof and needs no Mathlib, uses the standard Lean 4.31.0 distribution:
-
-~~~sh
-lean CubeSliceCertificate.lean
-~~~
-
-Lean computes all values from the formulas. Its determinant code uses a division-free expansion by column subsets, independently of the Python fraction-free elimination. The file prints the axiom dependencies of the following results.
-
-- `parameterCoverage` covers every reflected parameter pair. `NewtonExpansion.positive` shows that a certified sign pattern gives a positive polynomial value at all nonnegative integer parameters.
-- `smallDimensionsArithmetic` checks all arithmetic through four coordinates in the kernel. `isolatedArithmetic` checks all 15 isolated slices in the kernel.
-- `arithmeticCertificate` checks the full finite arithmetic through eight coordinates with `native_decide`, which trusts the Lean compiler for that computation. `certifiedExpansionPositive` shows that every certified Newton expansion is positive at all nonnegative integer parameters.
-
-This standalone file does not prove that a certified Newton expansion equals the Hermite minor it was computed from. That identity follows from the degree bound $`D=2d(a-1)`$ and the forward-difference formula in the written proof. The file also leaves the link between lattice counts, Hermite determinants, and real-rootedness to the written proof. It formalizes only the case coverage, the sign-to-positivity implication, and the arithmetic certificates. The [formal proof](#formal-proof) has none of these gaps. [Lean's guide to validating proofs](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
+The [legacy checker](legacy/README.md) is preserved for comparison with v1.0.0.
+It uses `native_decide` and is outside the [formal proof](formal/README.md).
 
 ## Prior work
 
 The [research discussion](https://github.com/PerAlexandersson/RealRooted/issues/2744) that poses this family as an open problem reported real-rootedness on December 8, 2026. That result covers slice heights $`3\le k\le 6`$ and their reflections, for arbitrary positive capacities. For cubes the reflected height is $`nr-k`$. The issue also records earlier partial results, including the second hypersimplex and the dilations $`P_{qr,n,qk}`$ with $`q\ge n-1`$.
 
-[Nill's large-width theorem](https://arxiv.org/abs/2608.03635) proves real-rootedness in each fixed dimension once the lattice width exceeds a threshold depending on the dimension. On its own it does not settle every $`r`$ and $`k`$.
+[Nill, Theorem 1.1](https://arxiv.org/pdf/2608.03635#page=1) gives $`n-1`$ distinct
+negative roots for sufficiently large lattice width in dimension $`n-1`$.
+The [width calculation](docs/Research.md#lattice-width-and-prior-work) gives $`\min(r,k,nr-k)`$ for these slices.
+For fixed $`n`$, Nill therefore covers all sufficiently large $`r`$ in the range
+$`\min(k,nr-k)>r`$. The proof here covers every width for $`2\le n\le18`$.
 
 The [research note](docs/Research.md#context-and-limits) gives the central-slice overlap with Ohsugi–Tsuchiya and Konoike and the standard degree argument.
 
