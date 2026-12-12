@@ -1,0 +1,686 @@
+{
+  "axioms": {
+    "CubeSlices.Formal.Sign.audit_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CubeSlices.Formal.Sign.fast_eq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CubeSlices.Formal.cubeSliceClassification_le18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CubeSlices.Formal.hStar_natDegree_le18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CubeSlices.Formal.hStar_octahedron": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CubeSlices.Formal.hStar_repeated_root_iff_le18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CubeSlices.Formal.hStar_roots_negative_le18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CubeSlices.Formal.hStar_roots_real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CubeSlices.Formal.hStar_roots_real_le18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CubeSlices.Formal.hStar_roots_simple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CubeSlices.Formal.hStar_roots_simple_le18": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CubeSlices.Formal.octahedron_repeated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CubeSlices.Formal.slice_numerator_eq_series": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CubeSlices.Signs.alternating": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "charts": 303,
+  "dependencies": {
+    "Cli": "92564e5770e4d09f2d86dfbf8ada1e9c715b384c",
+    "LeanSearchClient": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+    "Qq": "f46324995fca5f0483b742e4eb4daec7f4ee50d2",
+    "aesop": "e3cb2f741431ce31bf73549fb52316a57368b06f",
+    "batteries": "fa08db58b30eb033edcdab331bba000827f9f785",
+    "importGraph": "5c7542ed018c78194f1e2b903eaf6a792b74c03d",
+    "mathlib": "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f",
+    "plausible": "63045536fe95024e6c18fc7b48e03f506701c5bc",
+    "proofwidgets": "24b0d9dc081c5423f8eec7e866c441e5184f29d9"
+  },
+  "dimensions": {
+    "10": {
+      "charts": 17,
+      "isolated": 40
+    },
+    "11": {
+      "charts": 18,
+      "isolated": 49
+    },
+    "12": {
+      "charts": 23,
+      "isolated": 60
+    },
+    "13": {
+      "charts": 24,
+      "isolated": 71
+    },
+    "14": {
+      "charts": 27,
+      "isolated": 84
+    },
+    "15": {
+      "charts": 30,
+      "isolated": 97
+    },
+    "16": {
+      "charts": 34,
+      "isolated": 112
+    },
+    "17": {
+      "charts": 35,
+      "isolated": 127
+    },
+    "18": {
+      "charts": 40,
+      "isolated": 144
+    },
+    "2": {
+      "charts": 1,
+      "isolated": 0
+    },
+    "3": {
+      "charts": 2,
+      "isolated": 1
+    },
+    "4": {
+      "charts": 4,
+      "isolated": 4
+    },
+    "5": {
+      "charts": 5,
+      "isolated": 7
+    },
+    "6": {
+      "charts": 8,
+      "isolated": 12
+    },
+    "7": {
+      "charts": 9,
+      "isolated": 17
+    },
+    "8": {
+      "charts": 12,
+      "isolated": 24
+    },
+    "9": {
+      "charts": 14,
+      "isolated": 31
+    }
+  },
+  "dirty": false,
+  "isolated": 880,
+  "lean": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+  "max_child_rss_bytes": 6169870336,
+  "phase": "full",
+  "replayed": [
+    "CubeFormal",
+    "CubeFormal.Alternating",
+    "CubeFormal.Bridge",
+    "CubeFormal.CheckedOps",
+    "CubeFormal.Classification",
+    "CubeFormal.Counting",
+    "CubeFormal.Criterion",
+    "CubeFormal.DetExpr",
+    "CubeFormal.Dimension2",
+    "CubeFormal.Dimension3",
+    "CubeFormal.Dimension4",
+    "CubeFormal.Dimension5",
+    "CubeFormal.Dimension6",
+    "CubeFormal.Dimension7",
+    "CubeFormal.Dimension8",
+    "CubeFormal.Efficient",
+    "CubeFormal.Ehrhart",
+    "CubeFormal.EightBandThree",
+    "CubeFormal.EightBandTwo",
+    "CubeFormal.Expr",
+    "CubeFormal.Families",
+    "CubeFormal.Hermite",
+    "CubeFormal.Isolated",
+    "CubeFormal.Main",
+    "CubeFormal.Multiplicity",
+    "CubeFormal.Newton",
+    "CubeFormal.PackedDigits",
+    "CubeFormal.RawSeven",
+    "CubeFormal.Result",
+    "CubeFormal.SignCoverage",
+    "CubeFormal.SignData",
+    "CubeFormal.SignFast",
+    "CubeFormal.SignProof",
+    "CubeFormal.Signs10",
+    "CubeFormal.Signs11",
+    "CubeFormal.Signs12",
+    "CubeFormal.Signs13",
+    "CubeFormal.Signs14",
+    "CubeFormal.Signs15",
+    "CubeFormal.Signs16",
+    "CubeFormal.Signs17",
+    "CubeFormal.Signs18",
+    "CubeFormal.Signs2",
+    "CubeFormal.Signs3",
+    "CubeFormal.Signs4",
+    "CubeFormal.Signs5",
+    "CubeFormal.Signs6",
+    "CubeFormal.Signs7",
+    "CubeFormal.Signs8",
+    "CubeFormal.Signs9",
+    "CubeFormal.Simple",
+    "CubeFormal.StraightLine",
+    "CubeFormal.Sylvester",
+    "CubeFormal.TrimmedArithmetic"
+  ],
+  "revision": "d9d2923292e7a0bc7b3442b5e54976c0ed6ed7ce",
+  "seconds": 1158.12,
+  "source_files": {
+    "audit.py": "535250520ff1f77e5f3beab5cde13715fea2bf1261973d4eaa02283315102afd",
+    "formal/CubeFormal.lean": "25b784f2436b52ebe8462fced1e158a700bd7dd909f10e77bf7667243f1d8d5a",
+    "formal/CubeFormal/Alternating.lean": "df0b6ecef660ad8a5ea90f6be298264cc19f61681c0eeceac7b4e0870ea1096e",
+    "formal/CubeFormal/Bridge.lean": "b3118226362ccdc0b3996d0e491d2d36d11fdc1483a74c4541c43dd2ed68bcd5",
+    "formal/CubeFormal/CheckedOps.lean": "c056905e39df6f976b8f48c5372c8f4f68c20ece78a659077b355f5e3b54b72d",
+    "formal/CubeFormal/Classification.lean": "3e4467511be08762502c24b9bad89f16fb9333de019354d6d8795fa678a262a8",
+    "formal/CubeFormal/Counting.lean": "359a08d4cecc281819653376a34a214148f12c61a19a13e2d8994b96cae0ecd5",
+    "formal/CubeFormal/Criterion.lean": "18c1837328c11bdf4f71bc2332a8896bcf999bd4bec0f818c81b26fca77a75c9",
+    "formal/CubeFormal/DetExpr.lean": "870e32c921525ab1b316138c3dfabfc30cc8069dfeeb36d59e6c2d2222e38b46",
+    "formal/CubeFormal/Dimension2.lean": "724060a56b12a58d9a219523a4e0d426005c613f4ed85e5a18e720fb61ae9422",
+    "formal/CubeFormal/Dimension3.lean": "7849aee3e91b7291b671e322a6011374cca9468e73a9897d37a439924749c1f4",
+    "formal/CubeFormal/Dimension4.lean": "2dd4c6db4c462f6e44ca7205c6888b47ab35df8827565c3cbc27b51ab35dd3ec",
+    "formal/CubeFormal/Dimension5.lean": "2f6cfdb1968b1a0bcf0fbdee2544e3d1afcdb193a50d8a0ce1b9649365feed3f",
+    "formal/CubeFormal/Dimension6.lean": "836293278d4354d3c323a3e350bb4b03412b88891cab2d7c53fe007ccaae7c77",
+    "formal/CubeFormal/Dimension7.lean": "0f1a8a8f7025582b67511c81351a71db8ff3c5b8fce37244753c108d9e09ef1a",
+    "formal/CubeFormal/Dimension8.lean": "ac31f29d5dea415852db018822e25da94873c5efd8920beb32119b13ede15331",
+    "formal/CubeFormal/Efficient.lean": "898081729fb5aa8bd39116167fac4796209d72184cb057f7336190fde8f71e0b",
+    "formal/CubeFormal/Ehrhart.lean": "86a3a175951954288a17ca790f8744c6ffbb4ac8c1a17c671a2fa69d50e2ca1c",
+    "formal/CubeFormal/EightBandThree.lean": "7ec67311da9ff483a45a1a3d16a0ecc640e45efe492475dc737734d11dce8859",
+    "formal/CubeFormal/EightBandTwo.lean": "bf8bc716a73b3c2a4ebc7e40963af31ed480d35c98ab5bfd7cd567a381f4948d",
+    "formal/CubeFormal/Expr.lean": "c608fc40931753ffadce2f1f2bf88e006092bffeae2113a358d37ebec15ed25e",
+    "formal/CubeFormal/Families.lean": "95da2586c811396b6b7024f27d1e1141f753b368fec3d1b299a93bc1d4fb7847",
+    "formal/CubeFormal/Hermite.lean": "2f808b4d71acb01bcf2ae6d702e8cbd62c6073b6eba95c88f9a140565165fb7a",
+    "formal/CubeFormal/Isolated.lean": "a0e4345c6c19b5937d7eeb0133e46cf18ac7b524cbf280200fcebf0100b7b4b4",
+    "formal/CubeFormal/Main.lean": "8d0ff9d6c095cdea8571472986805f288bc4580bf66ec02cf5439995e4cde4e5",
+    "formal/CubeFormal/Multiplicity.lean": "879c087a61b0c7e678ce22df43f69c6cb6e03dafda6e7410e4e9992ab4b474a1",
+    "formal/CubeFormal/Newton.lean": "a89630b8ead59318d56ad14772918487849e9aec28f8fd85808b27eff0d7a3ce",
+    "formal/CubeFormal/PackedDigits.lean": "4ae2c1621cc4d61b36e591fcbbd7d5bd62adeb321e599909c3f0a539d7d80c15",
+    "formal/CubeFormal/RawSeven.lean": "4ee5b69e4f49eb4e98a84568f2acb61d7bacdb30a6317a14ee83b89b3f70c952",
+    "formal/CubeFormal/Result.lean": "fdd8400d2005fb55f74706c5d27fe1da14e1dc9dbdec17a3633e189f1618a441",
+    "formal/CubeFormal/SignCoverage.lean": "e8f3073ebeae1ed3e3d91eb6b1344ded3353baacbab885b2f5a2352d2db9fa7c",
+    "formal/CubeFormal/SignData.lean": "eac2e5b753dcab9a7d1f45f2009d29e8f0774d550e0930ce03fc337f1526cf0f",
+    "formal/CubeFormal/SignFast.lean": "0f3d2868e8f894c02d5be6a91c1c03a0ff8b4fb5874aeb5ecbc09f8af3d480ef",
+    "formal/CubeFormal/SignProof.lean": "66037e61bcd778de75f71f0f63a88ce15c2a704a4f652df8cd1f7678f25eff3a",
+    "formal/CubeFormal/Signs10.lean": "f1a6cbf452676ed989f116168ce6119f3c83738da50aa705b26e504a0b5c429a",
+    "formal/CubeFormal/Signs11.lean": "96c561dc312d6213fe7333bf1c32039cfbd34eadbbd78aa9c62b9107a9b68d99",
+    "formal/CubeFormal/Signs12.lean": "a3a5e74ea0a0ab682b7249ada8e8c252640132b7c8f3c2fa347592687aab65ef",
+    "formal/CubeFormal/Signs13.lean": "a8ab529802601f591551e6c1cca0ad134d9b75c39f7e8df6c9f1d153556009e1",
+    "formal/CubeFormal/Signs14.lean": "653c1ff67f50fec903d5c7716c293c5f30b56f858377a303f273a17ff98548a4",
+    "formal/CubeFormal/Signs15.lean": "a31883727bb5c67d9a4dfe7c524bff2bb8b0ca3bd6b1a460378b9a811389c535",
+    "formal/CubeFormal/Signs16.lean": "f858e16d59085ec487d6105846d3e39b50014d2ddd5a2050c1ee418f31e74049",
+    "formal/CubeFormal/Signs17.lean": "a0aa76d967f06d11aced4ec6363ebe480472e500b746c9e9e78315ac65fe7442",
+    "formal/CubeFormal/Signs18.lean": "c7015194492865896999ee382c11cd57494148c84c5506793b27847ae4579ddf",
+    "formal/CubeFormal/Signs2.lean": "65ceae75087a8948382d8b33947e70e242496dca4d5aac300f3b2c714f64b579",
+    "formal/CubeFormal/Signs3.lean": "c5b893280fe09ea3b8a252952da18be7f0b3cd4f93c2310079b69113255a1802",
+    "formal/CubeFormal/Signs4.lean": "4eb5337b530f64b50b650dd4ca960cc6b4d8d980a0774e2a40f18ecc1f6d8201",
+    "formal/CubeFormal/Signs5.lean": "727eeb1b01f302674dca03460e273348f1879b0d6eb58474517f99634be2c97a",
+    "formal/CubeFormal/Signs6.lean": "6e074ee3c588a3b9c766beee0d21d554926cc6120f5c7392c2e42ce6d5f66898",
+    "formal/CubeFormal/Signs7.lean": "9d0c8a022f9d1998aff88db0567bd8c0e596153cdeb5e4652cb698dabe6fef64",
+    "formal/CubeFormal/Signs8.lean": "f65bce2ff0c93ce61ef0651cc90cd6e43ef0624bee293cc1185a21cd75512add",
+    "formal/CubeFormal/Signs9.lean": "b210135b3f959abf74e8e95d68ccc0d87f7f150b708bc61515a4e90a52534a6b",
+    "formal/CubeFormal/Simple.lean": "3a1b7e127e5aecec3b96a68987e9a019718306637830612673bbdfd7f0122e34",
+    "formal/CubeFormal/StraightLine.lean": "6c37f5b96a11c9d5efed679b652ddbf3b4af23de7095ae99d987cbb56da1d9c0",
+    "formal/CubeFormal/Sylvester.lean": "ecc33b2e0e153def35a91af9e0e1033ce8ec72bc51749e4c0a723e390543f6f4",
+    "formal/CubeFormal/TrimmedArithmetic.lean": "f66ad28541dda0f2ef6b0d5b4c6f86fb934b7cd635c196bb590044b44fd021a1",
+    "formal/Rejections.lean": "d85b1f40bd5f872a43ce593d9ab787eb3acc6577e3a4b9aac9aa875969e90cd9",
+    "formal/generate_signs.py": "ef84aa61352ece7e409b860f288406c9876b38b61121b59a18ec91c8e6e51a88",
+    "formal/lake-manifest.json": "ee9e353797785fe644c0a4883b4c347f70b1f4e943c30f492badf6869bf189ad",
+    "formal/lakefile.toml": "b813a5341137faa4c8f3c9571698ebd644cd8da135027571601dc6116a38996a",
+    "formal/lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
+    "formal/verify_all.py": "bc325c23e5d5669463bfc333beafb6333869fde8f8875746c602cb4e3902a7d3",
+    "signs/replay.py": "cd1089e7f02aa2fe1beaf47ddc52143156eb0ccbaf28a3f103332cd86011f44a",
+    "signs/witness-10.json": "2c66bf058be6d05335e38ec734932b822886ee414c1ce1f12ef01464c7647b83",
+    "signs/witness-11.json": "516c361544dfc33e67a0fd7067ad2bf18e816809f14f10e9239dfecd2c25ffaf",
+    "signs/witness-12.json": "22843ac67a3bf9fd379a8fe00ac28e717d398cfe9f1872e5e51d263555d21197",
+    "signs/witness-13.json": "f5664a7b3b2bea810f10e1006e66630da64a0f3c02a68278eab44415d6d56b86",
+    "signs/witness-14.json": "02d3a820cc01c6804c6c3471ed8706089eceb5daa0d644c888ff6621783d0cad",
+    "signs/witness-15.json": "edf24541e6120d5a28779623bb29c1b321f65a41f92c67a0bc231fc8d4deb492",
+    "signs/witness-16.json": "078dc832349b396195aedc8156d81d8d688168172fb8bd75d3dbfe6f10f60d78",
+    "signs/witness-17.json": "ebc1fe3539d6db95724de42be0e3738cc070eb04ed87a65553318e933365344e",
+    "signs/witness-18.json": "5561ab8939cfd791ecb62daf7e3d88ec1a502a3dd21578a8d465eb7452620e02",
+    "signs/witness-9.json": "bbb1b7581e3df738f68c6b1d82216f3d150d8d8ac765d5d2c582b04ebc6daad9",
+    "verify.py": "54eb8ddcf211e25e3c1d39830c7b8cfa2440c76229e98634b3f03ace80a9db82"
+  },
+  "status": "pass",
+  "steps": [
+    {
+      "code": 0,
+      "name": "witness regeneration",
+      "passed": true,
+      "seconds": 0.05
+    },
+    {
+      "code": 0,
+      "name": "Lake build",
+      "passed": true,
+      "seconds": 5.57
+    },
+    {
+      "code": 0,
+      "name": "transitive axiom audit",
+      "passed": true,
+      "seconds": 46.6
+    },
+    {
+      "code": 0,
+      "name": "damaged certificates and edge cases",
+      "passed": true,
+      "seconds": 96.05
+    },
+    {
+      "code": 1,
+      "name": "missing family",
+      "passed": true,
+      "seconds": 101.93
+    },
+    {
+      "code": 1,
+      "name": "missing point",
+      "passed": true,
+      "seconds": 11.7
+    },
+    {
+      "code": 0,
+      "name": "verify.py",
+      "passed": true,
+      "seconds": 1.2
+    },
+    {
+      "code": 0,
+      "name": "audit.py",
+      "passed": true,
+      "seconds": 10.36
+    },
+    {
+      "code": 0,
+      "name": "signs/replay.py",
+      "passed": true,
+      "seconds": 2.64
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal",
+      "passed": true,
+      "seconds": 35.32
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Alternating",
+      "passed": true,
+      "seconds": 14.19
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Bridge",
+      "passed": true,
+      "seconds": 8.58
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.CheckedOps",
+      "passed": true,
+      "seconds": 7.13
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Classification",
+      "passed": true,
+      "seconds": 7.69
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Counting",
+      "passed": true,
+      "seconds": 7.13
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Criterion",
+      "passed": true,
+      "seconds": 7.49
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.DetExpr",
+      "passed": true,
+      "seconds": 6.98
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Dimension2",
+      "passed": true,
+      "seconds": 7.46
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Dimension3",
+      "passed": true,
+      "seconds": 7.41
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Dimension4",
+      "passed": true,
+      "seconds": 7.55
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Dimension5",
+      "passed": true,
+      "seconds": 8.02
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Dimension6",
+      "passed": true,
+      "seconds": 9.84
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Dimension7",
+      "passed": true,
+      "seconds": 32.81
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Dimension8",
+      "passed": true,
+      "seconds": 81.79
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Efficient",
+      "passed": true,
+      "seconds": 7.39
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Ehrhart",
+      "passed": true,
+      "seconds": 7.11
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.EightBandThree",
+      "passed": true,
+      "seconds": 79.52
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.EightBandTwo",
+      "passed": true,
+      "seconds": 63.41
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Expr",
+      "passed": true,
+      "seconds": 7.77
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Families",
+      "passed": true,
+      "seconds": 7.06
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Hermite",
+      "passed": true,
+      "seconds": 10.35
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Isolated",
+      "passed": true,
+      "seconds": 7.49
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Main",
+      "passed": true,
+      "seconds": 7.45
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Multiplicity",
+      "passed": true,
+      "seconds": 7.43
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Newton",
+      "passed": true,
+      "seconds": 7.44
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.PackedDigits",
+      "passed": true,
+      "seconds": 6.89
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.RawSeven",
+      "passed": true,
+      "seconds": 7.11
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Result",
+      "passed": true,
+      "seconds": 7.38
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.SignCoverage",
+      "passed": true,
+      "seconds": 7.39
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.SignData",
+      "passed": true,
+      "seconds": 7.54
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.SignFast",
+      "passed": true,
+      "seconds": 7.39
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.SignProof",
+      "passed": true,
+      "seconds": 7.53
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs10",
+      "passed": true,
+      "seconds": 12.41
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs11",
+      "passed": true,
+      "seconds": 14.52
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs12",
+      "passed": true,
+      "seconds": 17.58
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs13",
+      "passed": true,
+      "seconds": 20.7
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs14",
+      "passed": true,
+      "seconds": 25.38
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs15",
+      "passed": true,
+      "seconds": 31.4
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs16",
+      "passed": true,
+      "seconds": 39.52
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs17",
+      "passed": true,
+      "seconds": 47.79
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs18",
+      "passed": true,
+      "seconds": 59.84
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs2",
+      "passed": true,
+      "seconds": 7.82
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs3",
+      "passed": true,
+      "seconds": 7.47
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs4",
+      "passed": true,
+      "seconds": 7.72
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs5",
+      "passed": true,
+      "seconds": 7.93
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs6",
+      "passed": true,
+      "seconds": 8.18
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs7",
+      "passed": true,
+      "seconds": 8.7
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs8",
+      "passed": true,
+      "seconds": 9.28
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Signs9",
+      "passed": true,
+      "seconds": 10.76
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Simple",
+      "passed": true,
+      "seconds": 7.59
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.StraightLine",
+      "passed": true,
+      "seconds": 7.16
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.Sylvester",
+      "passed": true,
+      "seconds": 7.31
+    },
+    {
+      "code": 0,
+      "name": "leanchecker CubeFormal.TrimmedArithmetic",
+      "passed": true,
+      "seconds": 8.77
+    }
+  ],
+  "witnesses": {
+    "witness-10.json": "2c66bf058be6d05335e38ec734932b822886ee414c1ce1f12ef01464c7647b83",
+    "witness-11.json": "516c361544dfc33e67a0fd7067ad2bf18e816809f14f10e9239dfecd2c25ffaf",
+    "witness-12.json": "22843ac67a3bf9fd379a8fe00ac28e717d398cfe9f1872e5e51d263555d21197",
+    "witness-13.json": "f5664a7b3b2bea810f10e1006e66630da64a0f3c02a68278eab44415d6d56b86",
+    "witness-14.json": "02d3a820cc01c6804c6c3471ed8706089eceb5daa0d644c888ff6621783d0cad",
+    "witness-15.json": "edf24541e6120d5a28779623bb29c1b321f65a41f92c67a0bc231fc8d4deb492",
+    "witness-16.json": "078dc832349b396195aedc8156d81d8d688168172fb8bd75d3dbfe6f10f60d78",
+    "witness-17.json": "ebc1fe3539d6db95724de42be0e3738cc070eb04ed87a65553318e933365344e",
+    "witness-18.json": "5561ab8939cfd791ecb62daf7e3d88ec1a502a3dd21578a8d465eb7452620e02",
+    "witness-9.json": "bbb1b7581e3df738f68c6b1d82216f3d150d8d8ac765d5d2c582b04ebc6daad9"
+  }
+}
