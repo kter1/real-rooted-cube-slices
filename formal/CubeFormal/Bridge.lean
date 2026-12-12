@@ -36,7 +36,7 @@ theorem scaledHStar_coeff (n r k i : ℕ) :
     have hji : j ≠ i := by have := mem_range.mp hj; omega
     simp [coeff_monomial, hji]
 
-private theorem eval_countScaled {n band r k : ℕ} (m : ℕ) {R K : Expr} (x y : ℝ)
+theorem eval_countScaled {n band r k : ℕ} (m : ℕ) {R K : Expr} (x y : ℝ)
     (hn : 0 < n) (hb : band < n) (hlo : band*r ≤ k) (hhi : k ≤ (band+1)*r)
     (hr : R.eval x y = (r : ℝ)) (hk : K.eval x y = (k : ℝ)) :
     (Expr.countScaled n band m R K).eval x y =
