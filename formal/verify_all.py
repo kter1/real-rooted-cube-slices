@@ -130,8 +130,17 @@ def verify(phase):
         run(name,sys.executable,"-B",str(ROOT/name))
     if phase == "full":
         modules = sorted(".".join(p.relative_to(HERE).with_suffix("").parts) for p in files)
-        for name in modules:
-            run("leanchecker "+name, "leanchecker", name, strict=True)
+        # The executable treats each argument as a module-name prefix. For the
+        # umbrella call the pinned checker's exact single-module entry point.
+        with tempfile.TemporaryDirectory() as t:
+            exact = Path(t)/"Exact.lean"
+            for name in modules:
+                if any(other.startswith(name+".") for other in modules):
+                    require(re.fullmatch(r"[A-Za-z0-9_.]+", name), "unexpected module name")
+                    exact.write_text("import LeanChecker\n#eval replayFromImports `"+name+"\n")
+                    run("leanchecker "+name, "lean", str(exact), strict=True)
+                else:
+                    run("leanchecker "+name, "leanchecker", name, strict=True)
         report["replayed"] = modules
     require(all(sha(p) == report["source_files"][str(p.relative_to(ROOT))] for p in inputs),
             "verification inputs changed during the run")
