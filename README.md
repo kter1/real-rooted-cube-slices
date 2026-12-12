@@ -1,5 +1,7 @@
 # Real-rooted Ehrhart h* for cube slices
 
+[![checks](https://github.com/kter1/real-rooted-cube-slices/actions/workflows/checks.yml/badge.svg)](https://github.com/kter1/real-rooted-cube-slices/actions/workflows/checks.yml)
+
 ## Result
 
 For integers $`2\le n\le 8`$, $`r\ge 1`$, and $`1\le k<nr`$, put
@@ -80,13 +82,13 @@ The Lean project in [`formal/`](formal/) proves the result from first principles
 
 ## Simple zeros
 
-Apart from the octahedron $`(n,r,k)=(4,1,2)`$, where $`H(t)=(1+t)^2`$, every zero of $`H`$ is simple. This is formally verified as `CubeSlices.Formal.hStar_roots_simple`, which states that the multiset of complex roots of `hStar` has no repeated element. The zeros are also negative, because $`H`$ has nonnegative coefficients by Stanley's theorem and $`H(0)=1`$. That last remark is not part of the Lean statement.
+For $`2\le n\le 8`$, every zero of $`H`$ is simple apart from the octahedron $`(n,r,k)=(4,1,2)`$, where $`H(t)=(1+t)^2`$. This is formally verified as `CubeSlices.Formal.hStar_roots_simple`, which states that the multiset of complex roots of `hStar` has no repeated element. The zeros are also negative, because $`H`$ has nonnegative coefficients by Stanley's theorem and $`H(0)=1`$. That last remark is not part of the Lean statement.
 
 A positive definite Hermite matrix $`M`$ forces the $`d`$ roots of $`Q`$ to be distinct. Otherwise the product of $`z-z_j`$ over the distinct roots has degree less than $`d`$. The real parts of its coefficients form a vector $`v\ne0`$, and since the roots are closed under conjugation, $`v^{\mathsf T}Mv=0`$. Distinct roots of $`Q`$ give distinct zeros of $`H`$.
 
 On the infinite families, the certificates already prove every leading minor strictly positive, so $`M`$ is positive definite. The isolated slices need another matrix, because there $`H`$ can have degree $`e<d`$, and then $`Q`$ has a repeated zero root. For each isolated slice, Lean checks that the coefficients above degree $`e`$ vanish and that the size-$`e`$ Hermite matrix of $`z^eH(1/z)`$ has strictly positive leading minors. This holds for every isolated slice except $`(4,1,2)`$.
 
-The new Lean code is in [`Simple.lean`](formal/CubeFormal/Simple.lean) and [`TrimmedArithmetic.lean`](formal/CubeFormal/TrimmedArithmetic.lean). `audit.py` checks the isolated minors independently, and an exact $`\gcd(H,H')`$ test on all 16,065 slices with $`r\le30`$ finds a repeated zero only at $`(4,1,2)`$.
+The new Lean code is in [`Simple.lean`](formal/CubeFormal/Simple.lean) and [`TrimmedArithmetic.lean`](formal/CubeFormal/TrimmedArithmetic.lean). `audit.py` checks the isolated minors independently, and an exact $`\gcd(H,H')`$ test on all 16,065 slices with $`2\le n\le 8`$ and $`r\le30`$ finds a repeated zero only at $`(4,1,2)`$.
 
 ## Nine to eighteen coordinates
 

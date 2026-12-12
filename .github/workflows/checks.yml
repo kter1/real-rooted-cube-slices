@@ -1,0 +1,45 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  current:
+    name: Python checks (current commit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 2-8 coordinates (verify.py)
+        run: python3 -B verify.py
+      - name: Independent audit (audit.py)
+        run: python3 -B audit.py
+      - name: 9-18 coordinates (signs/replay.py)
+        run: python3 -B signs/replay.py
+
+  archived:
+    name: Python checks (archived v1.0.0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v1.0.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Confirm the tagged commit
+        run: test "$(git rev-parse HEAD)" = "$(git rev-parse 'v1.0.0^{commit}')" && git log -1 --format='%H %s'
+      - name: 2-8 coordinates (verify.py)
+        run: python3 -B verify.py
+      - name: Independent audit (audit.py)
+        run: python3 -B audit.py
+      - name: 9-18 coordinates (signs/replay.py)
+        run: python3 -B signs/replay.py
