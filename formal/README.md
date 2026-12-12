@@ -5,20 +5,24 @@ Ehrhart numerator of the equal-bound cube slice
 `{x ∈ [0,r]^n | ∑ᵢ xᵢ = k}` has only real zeros when
 `2 ≤ n ≤ 8`, `0 < r`, and `0 < k < n*r`.
 
+The theorem `CubeSlices.Formal.hStar_roots_simple` proves that, in the same
+range and apart from `(n, r, k) = (4, 1, 2)`, the multiset of complex zeros has
+no repeated element. The exception is the octahedron, whose numerator is
+`(1 + t)^2`.
+
 ## Reproduce the Lean checks
 
 This project pins Lean 4.31.0 and a matching Mathlib revision. Run these
 commands from this directory.
 
 ```sh
-lake update
 lake exe cache get
 lake build
 ```
 
-`lake update` writes `lake-manifest.json`. Commit that file so other builds use the same dependency versions. `lake exe cache get` downloads prebuilt Mathlib files. The project build then takes about five minutes.
+`lake-manifest.json` pins every dependency, so these commands fetch the same versions. `lake exe cache get` downloads prebuilt Mathlib files, about 7 GB once unpacked. The project build then takes about five to ten minutes.
 
-To replay every module through Lean's independent checker, run the loop below. It checks one module per call, because passing all modules to a single call crashed in testing. The full replay takes about four minutes.
+To replay every module through Lean's independent checker, run the loop below. It checks one module per call, because passing all modules to a single call crashed in testing. The full replay took about 20 minutes on an Apple Silicon Mac.
 
 ```sh
 for f in CubeFormal/*.lean; do
@@ -27,7 +31,7 @@ for f in CubeFormal/*.lean; do
 done
 ```
 
-The final file prints the axioms of the theorem. They are `propext`,
+The final file prints the axioms of both theorems. They are `propext`,
 `Classical.choice`, and `Quot.sound`. All finite sign checks use
 `decide +kernel`.
 
@@ -62,3 +66,10 @@ The final file prints the axioms of the theorem. They are `propext`,
   15 isolated slices, along with the height-one case. The eight-coordinate
   third band is split at gap one for the monomial-coefficient checks.
   The isolated slices use all principal minors, allowing zero determinants.
+- [Simple zeros](CubeFormal/Simple.lean) and
+  [their isolated-slice checks](CubeFormal/TrimmedArithmetic.lean).
+  `nodup_roots_of_rootMoment_posDef` shows that a positive definite moment
+  matrix forces distinct roots. The family certificates already give strictly
+  positive leading minors. Each isolated slice is rechecked with the moment
+  matrix of its exact degree, whose leading minors are strictly positive
+  except at `(4, 1, 2)`. These files leave the real-rootedness proof unchanged.

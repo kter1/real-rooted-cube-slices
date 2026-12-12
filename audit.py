@@ -14,9 +14,10 @@ Checks, each by a method different from the one verify.py uses:
     proof: the bound itself is proved in README.md.
  4. Real roots: exact Sturm-sequence root counts on random (n, r, k),
     including very large r, independent of the Hankel/Hermite method.
- 5. Simple zeros (supports a README remark; not part of the Lean proof):
-    the isolated slices' leading minors are strictly positive except at
-    (4,1,2), and an exact gcd(H, H') test finds no other repeated zero.
+ 5. Simple zeros (an independent check of the Lean theorem
+    hStar_roots_simple): the isolated slices' leading minors are strictly
+    positive except at (4,1,2), and an exact gcd(H, H') test finds no other
+    repeated zero.
 
 The region layout in build() is copied from verify.main; keep them in sync.
 """

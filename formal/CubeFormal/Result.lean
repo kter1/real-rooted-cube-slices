@@ -5,6 +5,7 @@ import CubeFormal.Dimension5
 import CubeFormal.Dimension6
 import CubeFormal.Dimension7
 import CubeFormal.Dimension8
+import CubeFormal.TrimmedArithmetic
 
 namespace CubeSlices.Formal
 open Polynomial
@@ -40,4 +41,30 @@ theorem hStar_roots_real {n r k : ℕ} (hn : 2 ≤ n) (hn' : n ≤ 8)
 
 #print axioms slice_numerator_eq_series
 #print axioms hStar_roots_real
+
+/-- Apart from the octahedron `(n, r, k) = (4, 1, 2)`, where the numerator is
+`(1 + t)^2`, every complex zero is simple: the multiset of complex roots has no
+repeated element. -/
+theorem hStar_roots_simple {n r k : ℕ} (hn : 2 ≤ n) (hn' : n ≤ 8)
+    (hr : 0 < r) (hk : 0 < k) (hkr : k < n*r) (hex : ¬ (n = 4 ∧ r = 1 ∧ k = 2)) :
+    ((hStar n r k).aroots ℂ).Nodup := by
+  refine roots_nodup_of_certificate hn hn' hr hk hkr hex ?_ ?_
+  · interval_cases n
+    · exact familyArithmetic2
+    · exact familyArithmetic3
+    · exact familyArithmetic4
+    · exact familyArithmetic5
+    · exact familyArithmetic6
+    · exact familyArithmetic7
+    · exact familyArithmetic8
+  · interval_cases n
+    · exact trimmedArithmetic2
+    · exact trimmedArithmetic3
+    · exact trimmedArithmetic4
+    · exact trimmedArithmetic5
+    · exact trimmedArithmetic6
+    · exact trimmedArithmetic7
+    · exact trimmedArithmetic8
+
+#print axioms hStar_roots_simple
 end CubeSlices.Formal

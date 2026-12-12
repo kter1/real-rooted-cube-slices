@@ -1,4 +1,4 @@
-# Real-rooted Ehrhart h* for cube slices through eight coordinates
+# Real-rooted Ehrhart h* for cube slices
 
 ## Result
 
@@ -10,9 +10,11 @@ P_{r,n,k}=\{x\in[0,r]^n:x_1+\cdots+x_n=k\}.
 
 The Ehrhart $`h^*`$-polynomial of $`P_{r,n,k}`$ has only real zeros. The proof combines a Hermite matrix argument with exact finite certificates. It establishes this range of the real-rootedness assertion in the equal-bound case of Ferroni and McGinnis's Conjecture 5.12. [Lattice points in slices of prisms, §5.3](https://arxiv.org/html/2202.11808v2#S5.SS3)
 
-The full theorem is formally verified in Lean 4 with Mathlib as `CubeSlices.Formal.hStar_roots_real`. See [Formal proof](#formal-proof).
+The full theorem is formally verified in Lean 4 with Mathlib as `CubeSlices.Formal.hStar_roots_real`. See [Formal proof](#formal-proof). A stronger form, that the zeros are also simple apart from one exception, is verified as `CubeSlices.Formal.hStar_roots_simple`. See [Simple zeros](#simple-zeros).
 
-**Status.** This work was developed with AI assistance and has not yet been reviewed by a specialist. The formal proof depends only on Lean's three standard axioms. Three further programs check the result by other methods: a Python certificate, a standalone Lean checker, and an audit script. See [Reproduce the checks](#reproduce-the-checks).
+For $`9\le n\le 18`$, a separate computer-assisted certificate shows that every zero is simple and negative. This range is not formalized. See [Nine to eighteen coordinates](#nine-to-eighteen-coordinates).
+
+**Status.** This work was developed with AI assistance and has not yet been reviewed by a specialist. The formal proof for $`n\le 8`$ depends only on Lean's three standard axioms. Three further programs check that range by other methods: a Python certificate, a standalone Lean checker, and an audit script. See [Reproduce the checks](#reproduce-the-checks).
 
 ## Proof
 
@@ -74,15 +76,35 @@ The Lean project in [`formal/`](formal/) proves the result from first principles
 - **The statement is about actual lattice points.** `boxCount` counts integer tuples in a box with a prescribed sum. `hStarSeries` is $`(1-t)^n`$ times the generating function of those counts. `hStar` is its truncation below degree $`n`$. `slice_numerator_eq_series` proves that the truncation equals the whole series, and `hStar_roots_real` proves that every complex zero of `hStar` is real for $`2\le n\le 8`$, $`0<r`$, $`0<k<nr`$.
 - **Every step is formalized.** That includes the inclusion–exclusion count, Hermite's criterion, the link from leading minors to real-rootedness, reflection, coverage, and the isolated slices.
 - **No degree bound is needed.** Instead of sampling forward differences, the formalization expands each leading minor as an explicit polynomial in the family parameters. The kernel then checks that every monomial coefficient is nonnegative and the constant term is positive. It uses 27 families, one more than the Python certificate, because it splits the eight-coordinate third band at gap one.
-- **Trust.** All finite certificate checks use `decide +kernel`, with no `native_decide` and no `sorry`. `#print axioms hStar_roots_real` reports only `propext`, `Classical.choice`, and `Quot.sound`. Every module also passes an independent replay with `leanchecker`.
+- **Trust.** All finite certificate checks use `decide +kernel`, with no `native_decide` and no `sorry`. `#print axioms` reports only `propext`, `Classical.choice`, and `Quot.sound` for both `hStar_roots_real` and `hStar_roots_simple`. Every module also passes an independent replay with `leanchecker`.
 
-## Simple zeros (not formally verified)
+## Simple zeros
 
-Apart from the octahedron $`(n,r,k)=(4,1,2)`$, where $`H(t)=(1+t)^2`$, every zero of $`H`$ is simple. All zeros are negative, because the coefficients of $`H`$ are nonnegative and $`H(0)=1`$.
+Apart from the octahedron $`(n,r,k)=(4,1,2)`$, where $`H(t)=(1+t)^2`$, every zero of $`H`$ is simple. This is formally verified as `CubeSlices.Formal.hStar_roots_simple`, which states that the multiset of complex roots of `hStar` has no repeated element. The zeros are also negative, because $`H`$ has nonnegative coefficients by Stanley's theorem and $`H(0)=1`$. That last remark is not part of the Lean statement.
 
-On the infinite families, both certificates prove every leading minor strictly positive, so the Hermite matrix $`M`$ is positive definite. That forces the $`d`$ roots of $`Q`$ to be distinct. Otherwise the product of $`z-z_j`$ over the distinct roots, which has real coefficients because the roots are real, would have degree less than $`d`$. Its coefficient vector $`v\ne0`$ would then give $`v^{\mathsf T}Mv=0`$. Distinct roots of $`Q`$ give distinct zeros of $`H`$. For the isolated slices, `audit.py` checks that all of them except $`(4,1,2)`$ have strictly positive leading minors after trimming. As a cross-check, an exact $`\gcd(H,H')`$ test on all 16,065 slices with $`r\le30`$ finds a repeated zero only at $`(4,1,2)`$.
+A positive definite Hermite matrix $`M`$ forces the $`d`$ roots of $`Q`$ to be distinct. Otherwise the product of $`z-z_j`$ over the distinct roots has degree less than $`d`$. The real parts of its coefficients form a vector $`v\ne0`$, and since the roots are closed under conjugation, $`v^{\mathsf T}Mv=0`$. Distinct roots of $`Q`$ give distinct zeros of $`H`$.
 
-The Lean proof stops at real-rootedness and does not include this step.
+On the infinite families, the certificates already prove every leading minor strictly positive, so $`M`$ is positive definite. The isolated slices need another matrix, because there $`H`$ can have degree $`e<d`$, and then $`Q`$ has a repeated zero root. For each isolated slice, Lean checks that the coefficients above degree $`e`$ vanish and that the size-$`e`$ Hermite matrix of $`z^eH(1/z)`$ has strictly positive leading minors. This holds for every isolated slice except $`(4,1,2)`$.
+
+The new Lean code is in [`Simple.lean`](formal/CubeFormal/Simple.lean) and [`TrimmedArithmetic.lean`](formal/CubeFormal/TrimmedArithmetic.lean). `audit.py` checks the isolated minors independently, and an exact $`\gcd(H,H')`$ test on all 16,065 slices with $`r\le30`$ finds a repeated zero only at $`(4,1,2)`$.
+
+## Nine to eighteen coordinates
+
+For $`9\le n\le 18`$, every $`r\ge1`$ and every $`0<k<nr`$, $`H`$ has only simple negative zeros. This range is a computer-assisted proof with exact integer certificates. It is not part of the Lean formalization.
+
+Instead of the Hermite matrix, the certificate tests signs on the negative axis.
+
+- **Families.** Reflection gives $`k\le nr/2`$. For $`k\le r`$ the slice is the $`k`$-th dilate of a simplex, so $`H`$ depends only on $`k`$; use $`r=k=n+x`$. For $`r\ge2`$ and $`k>r`$, write $`k=ar+b`$ with $`0\le b<r`$. If $`b=0`$, put $`r=2+x`$. If $`b>0`$, put $`b=1+x`$ and $`r=2+Sx+y`$. Here $`S=2`$ in the last band of odd $`n`$, which keeps $`2b\le r`$, and $`S=1`$ otherwise. Members with $`k<n`$ are split off and checked as isolated slices, together with the slices with $`r=1`$ and those with $`r=k<n`$.
+- **Sign tests.** Each family lies in one band, so each $`h_i`$ is a polynomial of total degree at most $`d`$ in $`x,y`$, so $`q^dH(-p/q)`$ is one too for a fixed test point $`-p/q`$. Each family carries $`d-1`$ test points $`t_1<\cdots<t_{d-1}<0`$. The forward-difference identity above proves $`h_d>0`$ and $`(-1)^{d-j}H(t_j)>0`$ for all $`x,y\ge0`$. With $`H(0)=1`$ and the sign $`(-1)^d`$ near $`-\infty`$, $`H`$ changes sign $`d`$ times on $`(-\infty,0)`$. Its $`d`$ zeros are therefore distinct and negative.
+- **Isolated slices** are counted directly and pass the same test at their actual degree.
+
+The certificate has 262 families and 815 isolated slices, and it checks 135,404 forward differences. Only the test points are stored, in [`signs/`](signs/). The replay rebuilds the case split from the rule above and recomputes everything else. It uses only the Python standard library and takes about three seconds:
+
+```sh
+python3 signs/replay.py
+```
+
+Formalizing this range in Lean is a natural next step.
 
 ## Reproduce the checks
 
@@ -100,7 +122,7 @@ An independent audit, also standard-library Python, takes about 20 seconds:
 python3 audit.py
 ```
 
-It compares the $`h^*`$ formula with direct lattice-point counts, confirms that the families and isolated slices cover every reflected parameter pair, and finds no forward differences above the degree bound on an enlarged grid. It also counts real roots with exact Sturm sequences on random slices with $`r`$ up to $`10^6`$, and checks the [simple-zeros remark](#simple-zeros-not-formally-verified). These checks support the proof but do not replace it.
+It compares the $`h^*`$ formula with direct lattice-point counts, confirms that the families and isolated slices cover every reflected parameter pair, and finds no forward differences above the degree bound on an enlarged grid. It also counts real roots with exact Sturm sequences on random slices with $`r`$ up to $`10^6`$, and independently checks the [simple-zeros result](#simple-zeros). These checks support the proof but do not replace it.
 
 A standalone Lean checker, which predates the formal proof and needs no Mathlib, uses the standard Lean 4.31.0 distribution:
 
