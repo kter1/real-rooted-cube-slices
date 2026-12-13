@@ -22,6 +22,12 @@ The general conjecture and unit-split interlacing remain outside its scope.
 
 [Mathematical note](docs/Research.md) · [Reviewer guide](formal/README.md) · [Two verification reports](formal/README.md#local-reproduction-record) · [Version history](CHANGELOG.md)
 
+![The hexagonal slice of a cube of side 2 has 7 lattice points, its double has 19, and its Ehrhart numerator has roots −2 ± √3.](docs/cube-slices.svg)
+
+**[Interactive explorer](docs/index.html)** · Download the HTML file and open it in a browser, or open
+`docs/index.html` in a local checkout. Compare slice heights, inspect the double root, or explore all
+18 coordinates. Counts and coefficients are exact. The root plots use numerical approximations.
+
 Run the complete verification from the repository root.
 
 ```sh

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="330" viewBox="0 0 1024 330" role="img" aria-labelledby="title desc">
+<title id="title">From a hexagonal cube slice to two negative roots</title>
+<desc id="desc">Cut the cube of side two at x + y + z = 3. Its seven lattice points become 19 after doubling. The Ehrhart numerator is one plus four t plus t squared, with roots negative two plus or minus the square root of three.</desc>
+<style>
+text {font: 19px Arial,sans-serif; text-anchor:middle; fill:#152e39}
+.head {font: bold 15px monospace; letter-spacing:2px; fill:#007868}
+.math {font: 30px Georgia,serif}
+.tick {font: 16px Arial,sans-serif; fill:#536875}
+.root {fill:#b7441d}
+.measure {color:#007868}
+.wire {color:#536875}
+</style>
+<rect width="1024" height="330" rx="12" fill="#f8f7f2"/>
+<path d="M317 30V300M633 30V300" fill="none" stroke="#ced8d5"/>
+<text class="head" x="158" y="41">CUBE SLICE</text>
+<text class="head" x="475" y="41">DOUBLE DILATION</text>
+<text class="head" x="828" y="41">EHRHART NUMERATOR</text>
+<g transform="translate(158 163) scale(.9)"><g class="wire" stroke="currentColor" stroke-opacity="0.36" stroke-width="1.25"><line x1="-19.72" y1="28.13" x2="-100.63" y2="74.53"></line>
+<line x1="-19.72" y1="28.13" x2="100.63" y2="59.31"></line>
+<line x1="-19.72" y1="28.13" x2="-19.72" y2="-105.71"></line>
+</g><polygon class="measure" points="40.46,-90.12 -60.17,-82.51 -100.63,7.61 -40.46,90.12 60.17,82.51 100.63,-7.61" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></polygon><g class="measure" fill="currentColor"><circle cx="40.46" cy="-90.12" r="4"><title>(0, 1, 2)</title></circle>
+<circle cx="100.63" cy="-7.61" r="4"><title>(0, 2, 1)</title></circle>
+<circle cx="-60.17" cy="-82.51" r="4"><title>(1, 0, 2)</title></circle>
+<circle cx="0" cy="0" r="4"><title>(1, 1, 1)</title></circle>
+<circle cx="60.17" cy="82.51" r="4"><title>(1, 2, 0)</title></circle>
+<circle cx="-100.63" cy="7.61" r="4"><title>(2, 0, 1)</title></circle>
+<circle cx="-40.46" cy="90.12" r="4"><title>(2, 1, 0)</title></circle>
+</g><g class="wire" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.25"><line x1="-100.63" y1="74.53" x2="19.72" y2="105.71"></line>
+<line x1="-100.63" y1="74.53" x2="-100.63" y2="-59.31"></line>
+<line x1="100.63" y1="59.31" x2="19.72" y2="105.71"></line>
+<line x1="100.63" y1="59.31" x2="100.63" y2="-74.53"></line>
+<line x1="19.72" y1="105.71" x2="19.72" y2="-28.13"></line>
+<line x1="-19.72" y1="-105.71" x2="-100.63" y2="-59.31"></line>
+<line x1="-19.72" y1="-105.71" x2="100.63" y2="-74.53"></line>
+<line x1="-100.63" y1="-59.31" x2="19.72" y2="-28.13"></line>
+<line x1="100.63" y1="-74.53" x2="19.72" y2="-28.13"></line>
+</g></g>
+<g transform="translate(475 163) scale(.87)"><polygon class="measure" points="-61.49,-106.5 61.49,-106.5 122.98,0 61.49,106.5 -61.49,106.5 -122.98,0" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></polygon><g class="measure" stroke="currentColor" stroke-opacity=".32" stroke-width=".9"><line x1="0" y1="-106.5" x2="-92.23" y2="53.25"></line>
+<line x1="61.49" y1="-106.5" x2="-61.49" y2="106.5"></line>
+<line x1="92.23" y1="-53.25" x2="0" y2="106.5"></line>
+<line x1="0" y1="-106.5" x2="92.23" y2="53.25"></line>
+<line x1="-61.49" y1="-106.5" x2="61.49" y2="106.5"></line>
+<line x1="-92.23" y1="-53.25" x2="0" y2="106.5"></line>
+<line x1="-92.23" y1="53.25" x2="92.23" y2="53.25"></line>
+<line x1="-122.98" y1="0" x2="122.98" y2="0"></line>
+<line x1="-92.23" y1="-53.25" x2="92.23" y2="-53.25"></line>
+</g><g class="measure" fill="currentColor"><circle cx="-61.49" cy="-106.5" r="5.5"><title>(0, 2, 4)</title></circle>
+<circle cx="-92.23" cy="-53.25" r="5.5"><title>(0, 3, 3)</title></circle>
+<circle cx="-122.98" cy="0" r="5.5"><title>(0, 4, 2)</title></circle>
+<circle cx="0" cy="-106.5" r="5.5"><title>(1, 1, 4)</title></circle>
+<circle cx="-30.74" cy="-53.25" r="5.5"><title>(1, 2, 3)</title></circle>
+<circle cx="-61.49" cy="0" r="5.5"><title>(1, 3, 2)</title></circle>
+<circle cx="-92.23" cy="53.25" r="5.5"><title>(1, 4, 1)</title></circle>
+<circle cx="61.49" cy="-106.5" r="5.5"><title>(2, 0, 4)</title></circle>
+<circle cx="30.74" cy="-53.25" r="5.5"><title>(2, 1, 3)</title></circle>
+<circle cx="0" cy="0" r="5.5"><title>(2, 2, 2)</title></circle>
+<circle cx="-30.74" cy="53.25" r="5.5"><title>(2, 3, 1)</title></circle>
+<circle cx="-61.49" cy="106.5" r="5.5"><title>(2, 4, 0)</title></circle>
+<circle cx="92.23" cy="-53.25" r="5.5"><title>(3, 0, 3)</title></circle>
+<circle cx="61.49" cy="0" r="5.5"><title>(3, 1, 2)</title></circle>
+<circle cx="30.74" cy="53.25" r="5.5"><title>(3, 2, 1)</title></circle>
+<circle cx="0" cy="106.5" r="5.5"><title>(3, 3, 0)</title></circle>
+<circle cx="122.98" cy="0" r="5.5"><title>(4, 0, 2)</title></circle>
+<circle cx="92.23" cy="53.25" r="5.5"><title>(4, 1, 1)</title></circle>
+<circle cx="61.49" cy="106.5" r="5.5"><title>(4, 2, 0)</title></circle>
+</g></g>
+<text x="158" y="295">x + y + z = 3</text>
+<text x="475" y="295">7 → 19 lattice points</text>
+<text class="math" x="828" y="120">h*(t) = 1 + 4t + t²</text>
+<path d="M676 195H980 M676 188v14 M752 188v14 M828 188v14 M904 188v14 M980 188v14" stroke="#536875" fill="none"/>
+<g class="root"><circle cx="696.36" cy="195" r="6"/><circle cx="959.64" cy="195" r="6"/></g>
+<text class="tick" x="676" y="223">−4</text><text class="tick" x="752" y="223">−3</text><text class="tick" x="828" y="223">−2</text><text class="tick" x="904" y="223">−1</text><text class="tick" x="980" y="223">0</text>
+<text class="root" x="828" y="295">Roots at −2 ± √3</text>
+</svg>

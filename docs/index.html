@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore the lattice points and negative real roots of cube slices with 2 to 18 coordinates.">
+<title>Cube slices · Ehrhart h* explorer</title>
+<style>
+:root {
+  --ink: #152e39; --quiet: #536875; --paper: #f8f7f2; --teal: #007868;
+  --line: #ced8d5; --highlight: #deeee7; --accent: #c04b21;
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink); background: var(--paper); font-variant-numeric: tabular-nums;
+}
+* {box-sizing:border-box}
+[hidden] {display:none !important}
+body {margin:0 auto; max-width:1050px; padding:32px clamp(16px,4vw,44px)}
+a {color:var(--teal); text-underline-offset:4px}
+header, .row, .control span, footer {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px}
+header, footer, .note, figcaption, button, .axis {font-size:14px}
+header {padding-bottom:14px; border-bottom:1px solid var(--ink)}
+.eyebrow, h2 {font:600 12px/1.5 ui-monospace,Menlo,monospace; text-transform:uppercase; letter-spacing:.12em; margin:0}
+h1, .math, #ec-poly, i {font-family:Georgia, "Times New Roman", serif; font-weight:400}
+h1 {font-size:clamp(42px,6vw,64px); letter-spacing:-.045em; line-height:1.12; margin:0}
+p,figure {margin:0}
+.intro {padding:24px 0 20px}
+.intro p {color:var(--quiet); max-width:615px; margin-top:8px}
+.presets {display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px}
+button {background:transparent; border:1px solid var(--line); border-radius:30px; color:inherit; padding:8px 15px; cursor:pointer}
+button:hover,button:focus-visible {border-color:var(--teal)}
+button[aria-pressed=true] {background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.controls {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,5vw,58px); border-block:1px solid var(--line); padding:15px 0 10px}
+.control span {font-size:15px; gap:4px}
+output {font-weight:600; color:var(--teal)}
+input {width:100%; min-width:0; margin:0; height:36px; accent-color:var(--teal); cursor:pointer}
+.stage {display:grid; grid-template-columns:1fr 1fr; margin:22px 0; text-align:center}
+.stage figure+figure {border-left:1px solid var(--line)}
+svg {display:block; width:100%; overflow:visible}
+.drawing {height:clamp(210px,28vw,280px); margin:12px 0}
+.measure {color:var(--teal)}
+.wire {color:var(--quiet)}
+.axis {fill:var(--quiet); font-size:12px}
+.grid {stroke:var(--line)}
+.note,footer,figcaption {color:var(--quiet)}
+#ec-plot .measure {color:var(--accent)}
+#ec-plot {margin-top:18px}
+#ec-axis {margin-top:12px}
+#ec-axis.map {cursor:crosshair}
+.counts {background:var(--highlight); padding:15px 20px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:space-between}
+#ec-counts {display:flex; flex-wrap:wrap; gap:8px clamp(15px,3vw,35px)}
+#ec-counts span {overflow-wrap:anywhere; min-width:0}
+#ec-counts .note {color:var(--quiet); margin-right:6px}
+#ec-counts strong {color:var(--teal); text-decoration:underline; text-underline-offset:4px}
+select {font:inherit; color:inherit; border:1px solid var(--teal); background:var(--paper); border-radius:6px; padding:4px}
+.result {margin-top:24px; overflow-wrap:anywhere}
+#ec-poly {font-size:clamp(24px,4vw,34px)}
+#ec-roots {color:var(--accent); font-weight:500}
+#ec-list {display:grid; grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr)); padding:0; gap:4px 12px; margin:10px 0}
+#ec-list li {margin-left:2em; white-space:nowrap}
+#ec-list li::marker {color:var(--quiet); font-size:13px}
+details {margin-top:8px; font-size:15px}
+summary {cursor:pointer; color:var(--teal)}
+details p {margin:8px 0 14px; max-width:76ch}
+footer {margin-top:24px; border-top:1px solid var(--line); padding-top:18px}
+@media(max-width:570px) {
+ body {padding-top:16px}
+ .control span {font-size:14px; display:grid; align-content:end}
+ .control {display:grid; grid-template-rows:1fr auto; min-width:0}
+ .stage {grid-template-columns:1fr; gap:22px}
+ .stage figure+figure {border:0}
+ .counts {padding:12px}
+ button {padding:8px 11px}
+}
+@media(pointer:coarse){input {height:44px}}
+</style>
+</head>
+<body>
+<header><span class="eyebrow">Ehrhart theory</span><a href="https://github.com/kter1/real-rooted-cube-slices">Proof on GitHub ↗</a></header>
+<main>
+<div class="intro">
+<h1>Cube slices</h1>
+<p>Cut a cube by fixing the sum of its coordinates. Count the lattice points as the slice grows, then explore the roots of its Ehrhart <i>h*</i>-polynomial.</p>
+</div>
+<div class="presets" role="group" aria-label="Examples">
+<button data-case="3,2,3">Hexagon</button>
+<button data-case="4,1,2">Double root</button>
+<button data-case="18,2,18">18 coordinates</button>
+</div>
+<div class="controls">
+<div class="control">
+  <span><label for="ec-n">Coordinates <i>n</i></label><output id="en" for="ec-n"></output></span>
+  <input id="ec-n" type="range" min="2" max="18" value="3">
+</div>
+<div class="control">
+  <span><label for="ec-r">Side length <i>r</i></label><output id="er" for="ec-r"></output></span>
+  <input id="ec-r" type="range" min="1" max="5" value="2">
+</div>
+<div class="control">
+  <span><label for="ec-k">Height <i>k</i></label><output id="ek" for="ec-k"></output></span>
+  <input id="ec-k" type="range" min="1" max="5" value="3">
+</div>
+</div>
+<section class="stage" id="ec-stage" aria-label="Slice geometry">
+<figure>
+<h2 id="ec-plane"></h2>
+<svg id="ec-cube" class="drawing" viewBox="-145 -124 290 248" role="img"></svg>
+<figcaption id="ec-shape"></figcaption>
+</figure>
+<figure>
+<h2>Slice viewed straight on</h2>
+<svg id="ec-face" class="drawing" viewBox="-145 -124 290 248" role="img"></svg>
+<figcaption id="ec-points"></figcaption>
+</figure>
+</section>
+<section class="counts">
+<h2>Lattice points</h2>
+<div id="ec-counts"></div>
+<label id="ec-dilation">Dilation <i>m</i> &nbsp;<select id="ec-m"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+</section>
+<section class="result" aria-live="polite">
+<div class="row"><div id="ec-poly"></div><span id="ec-degree" class="note"></span></div>
+<div id="ec-roots"></div>
+<details id="ec-more"><summary>Approximate roots and exact coefficients</summary>
+<ol id="ec-list" aria-label="Approximate roots from left to right"></ol>
+<p id="ec-coeff"></p></details>
+</section>
+<section id="ec-plot">
+<div class="row"><h2 id="ec-title"></h2><span id="ec-scale" class="note"></span></div>
+<svg id="ec-axis" role="img"></svg>
+<p class="note" id="ec-guide"></p>
+</section>
+<footer>
+<p>Counts and coefficients are exact. Plotted roots are numerical approximations.</p>
+<a href="https://github.com/kter1/real-rooted-cube-slices/blob/main/formal/CubeFormal/Classification.lean">Lean theorem ↗</a>
+</footer>
+<details><summary>How do the counts give a polynomial?</summary>
+<p>At dilation <i>m</i>, count the integer tuples whose entries lie between 0 and <i>mr</i> and sum to <i>mk</i>. Call this count <i>L(m)</i>. At zero dilation the slice collapses to one point.</p>
+<p class="math">h*(t) = (1 − t)<sup>n</sup> (L(0) + L(1)t + L(2)t² + …)</p>
+<p>For the hexagon, the first three counts are 1, 7 and 19. Multiplying by (1 − t)³ gives coefficients 1, 7 − 3 = 4 and 19 − 3·7 + 3 = 1. The higher terms cancel.</p>
+<p>The proof covers every integer side length from 1 upwards for 2 through 18 coordinates. This explorer samples side lengths 1 through 5. The sole repeated root occurs at <i>n</i> = 4, <i>r</i> = 1, <i>k</i> = 2.</p>
+</details>
+</main>
+<script>
+'use strict'
+const $ = id => document.getElementById('ec-' + id)
+const cases = document.querySelectorAll('[data-case]')
+const range=n=>Array.from({length:n},(_,i)=>i)
+function choose(x,j){
+ if(x<j)return 0n
+ let b=1n
+ for(let a=1;a<=j;a++)b=b*BigInt(x-a+1)/BigInt(a)
+ return b
+}
+function sample(n,r,k){
+ // Reflect complementary heights, then apply inclusion-exclusion at each dilation.
+ const s=Math.min(k,n*r-k)
+ const counts=range(Math.max(n,5)).map(m=>{
+  let total=0n
+  for(let j=0;j*(m*r+1)<=m*s;j++)total+=(j%2?-1n:1n)*choose(n,j)*choose(m*s-j*(m*r+1)+n-1,n-1)
+  return total
+ })
+ // Multiply the count series by (1-t)^n. The numerator has degree below n.
+ const h=range(n).map(i=>range(i+1).reduce((v,j)=>v+(j%2?-1n:1n)*choose(n,j)*counts[i-j],0n))
+ while(h.at(-1)===0n)h.pop()
+ const a=h.map(Number), zeros=[]
+ // A double zero does not change sign. Recognize its polynomial exactly.
+ if(h.length===3&&h[1]===2n&&h[2]===1n)return {h,counts,zeros:[-1,-1]}
+ if(a.length>1){
+  const f=x=>{let y=0;for(let i=a.length-1;i>=0;i--)y=y*x+a[i];return y}
+  let last=-1/(2+Math.max(...a)), sign=1
+  const limit=2+Math.max(...a)/a.at(-1)
+  while(zeros.length<a.length-1&&-last<limit){
+   const next=last*1.08
+   if(sign*f(next)<=0){
+    let lo=last,hi=next
+    for(let j=0;j<50;j++){
+     const mid=(lo+hi)/2
+     if(sign*f(mid)>0)lo=mid
+     else hi=mid
+    }
+    zeros.unshift((lo+hi)/2)
+    sign=-sign
+   }
+   last=next
+  }
+ }
+ return {h,counts,zeros}
+}
+const fmt=x=>String(Number(x.toPrecision(5))).replaceAll('-','−')
+const line=(x,y,u,v,attr='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" '+attr+'/>'
+function circle([x,y],radius,attr='',label=''){
+ const title=label?'<title>'+label+'</title>':''
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+radius+'" '+attr+'>'+title+'</circle>'
+}
+function geometry(n,r,k,m){
+ $('plane').textContent=(n===3?'x + y + z':'x + y')+' = '+k
+ const cube=$('cube'),face=$('face'),t=k/r
+ const project=([x,y,z])=>n===2?[(x-.5)*190,(.5-y)*190]:[(.83*(y-.5)-.558*(x-.5))*145,(.32*(x-.5)+.215*(y-.5)-.923*(z-.5))*145]
+ const flat=([x,y,z])=>n===2?[(x-y)*.707,0]:[(x-y)/Math.sqrt(2),(x+y-2*z)/Math.sqrt(6)]
+ const vertices=[], edges=[]
+ for(let b=0;b<2**n;b++){
+  const p=range(n).map(j=>(b>>j)&1)
+  for(let j=0;j<n;j++)if(!p[j]){
+   const q=p.slice();q[j]=1
+   edges.push([p,q,p.reduce((a,b)=>a+b,0)===0])
+   const d=t-p.reduce((a,b)=>a+b,0)
+   if(d>0&&d<=1){const v=p.slice();v[j]=d;if(!vertices.some(w=>w.every((a,i)=>a===v[i])))vertices.push(v)}
+  }
+ }
+ const angle=p=>Math.atan2(flat(p)[1],flat(p)[0])
+ vertices.sort((a,b)=>angle(a)-angle(b))
+ const poly=fn=>'<polygon class="measure" points="'+vertices.map(fn).join(' ')+'" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+ const wires=back=>'<g class="wire" stroke="currentColor" stroke-opacity="'+(back&&n===3?.36:.75)+'" stroke-width="1.25">'+edges.filter(e=>e[2]===back).map(([a,b])=>line(...project(a),...project(b))).join('')+'</g>'
+ const pts=[],D=m*r
+ for(let x=0;x<=D;x++)for(let y=0;y<=(n===3?D:0);y++){
+  const z=m*k-x-y
+  if(z>=0&&z<=D)pts.push((n===3?[x,y,z]:[x,z]).map(a=>a/D))
+ }
+ const xy=vertices.map(flat)
+ const bounds=[0,1].map(j=>{const v=xy.map(p=>p[j]);return [Math.min(...v),Math.max(...v)]})
+ const size=Math.min(...bounds.map(([a,b],i)=>(i?213:252)/(b-a)))
+ const front=p=>flat(p).map((a,j)=>size*(a-(bounds[j][0]+bounds[j][1])/2))
+ const original=pts.filter(p=>p.every(a=>Math.round(a*D)%m===0))
+ const dots=(fn,rad,data=pts,unit=D)=>'<g class="measure" fill="currentColor">'+data.map(p=>circle(fn(p),rad,'','('+p.map(a=>Math.round(a*unit)).join(', ')+')')).join('')+'</g>'
+ const mesh=(fn)=>{
+  let paths=''
+  if(n===3)for(let j=0;j<3;j++)for(let i=1;i<D;i++){
+   const row=pts.filter(p=>Math.round(p[j]*D)===i)
+   if(row.length>1)paths+=line(...fn(row[0]),...fn(row.at(-1)))
+  }
+  return '<g class="measure" stroke="currentColor" stroke-opacity=".32" stroke-width=".9">'+paths+'</g>'
+ }
+ const name=({2:'Line segment',3:'Triangle',6:'Hexagon'})[vertices.length]
+ cube.innerHTML=wires(true)+poly(project)+dots(project,4,original,r)+wires(false)
+ face.innerHTML=poly(front)+mesh(front)+dots(front,Math.min(5.5,.32*size/D))
+ cube.setAttribute('aria-label',name+' at height '+k+' in '+n+' coordinates')
+ face.setAttribute('aria-label',pts.length+' integer lattice points at dilation '+m)
+ $('shape').textContent=name+' · '+original.length+' points'
+ $('points').textContent=m+'× slice · '+pts.length+' points'
+}
+let n,r,k,m,rows=[],cache=''
+const sup=x=>String(x).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹⁻'['0123456789-'.indexOf(c)]).join('')
+function plot(){
+ const svg=$('axis'), multi=n>3, N=n*r-1
+ const w=document.querySelector('main').clientWidth
+ if(w<=100)return
+ svg.classList.toggle('map',multi)
+ $('guide').textContent=multi?'Choose a row to change the height. Complementary heights k and nr − k have identical roots.':''
+ const all=rows.flatMap(a=>a.zeros)
+ $('plot').hidden=!all.length
+ if(!all.length)return
+ const scale=multi||Math.max(...all.map(Math.abs))>10
+ $('title').textContent=multi?'Roots by slice height k':'Roots on the real line'
+ $('scale').textContent=scale?'Negative t · logarithmic spacing':'t'
+ const left=multi?52:32, right=w-(scale?30:20)
+ // Keep a uniform height scale and leave space above and below the selected row.
+ const h=multi?Math.max(100,24+6*(N-1),Math.min(350,N*22)):40
+ const pitch=multi?(h-24)/(N-1):h
+ const z=all.map(x=>-Math.log10(-x))
+ const low=scale?Math.floor(Math.min(-.5,...z)):Math.floor(Math.min(...all)), high=scale?Math.ceil(Math.max(.5,...z)):0
+ const pos=v=>left+(v-low)*(right-left)/(high-low)
+ const map=x=>pos(scale?-Math.log10(-x):x)
+ const y=i=>multi?12+i*pitch:h/2
+ const tick=Math.max(1,Math.ceil((high-low)*60/(right-left)))
+ const label=(a,b,v,anchor='middle')=>'<text class="axis" x="'+a+'" y="'+b+'" text-anchor="'+anchor+'">'+v+'</text>'
+ let html=''
+ for(let i=Math.ceil(low/tick)*tick;i<=high;i+=tick){
+  const val=scale?(-i===0?'−1':'−10'+sup(-i)):String(i).replace('-','−')
+  html+=line(pos(i),1,pos(i),h,'class="grid"')+label(pos(i),h+17,val)
+ }
+ const selected=multi?k-1:0
+ if(multi){
+  const step=Math.ceil(21*(N-1)/(h-24))
+  for(let j=0;j<N;j+=step)if(Math.abs(y(j)-y(selected))>17)html+=label(39,y(j)+4,j+1,'end')
+  html+=label(39,y(selected)+4,'k='+k,'end')
+ }
+ html+=line(left,y(selected),right,y(selected),'stroke="currentColor" opacity=".5"')
+ // Size marks in screen pixels. Never move roots away from their true positions.
+ rows.forEach(({zeros},j)=>{
+  if(!zeros.length)return
+  const active=j===selected
+  const distinct=[...new Set(zeros)]
+  const xs=distinct.map(map)
+  let gap=Infinity
+  for(let i=1;i<xs.length;i++)gap=Math.min(gap,Math.abs(xs[i]-xs[i-1]))
+
+  const radius=active?Math.min(4.7,pitch*.58):Math.min(3,pitch*.24,gap*.33)
+  const dense=active && gap<2*radius+1
+  const width=Math.min(3,gap*.54)
+  const twice=distinct.length!==zeros.length
+  const style=active?'class="measure"':'class="wire" opacity=".6"'
+  html+='<g '+style+' fill="currentColor">'
+  distinct.forEach((x,i)=>{
+   const tip='k = '+(multi?j+1:k)+' · '+fmt(x)+(twice?' · double root':'')
+   const cx=xs[i], cy=y(j)
+   if(dense){
+    html+='<rect x="'+(cx-width/2)+'" y="'+(cy-radius)+'" width="'+width+'" height="'+(2*radius)+'"><title>'+tip+'</title></rect>'
+   }else{
+    html+=circle([cx,cy],radius,'',tip)
+   }
+   if(twice)html+=circle([cx,cy],radius+3,'fill="none" stroke="currentColor" stroke-width="1.6"')
+  })
+  html+='</g>'
+ })
+ const roots=rows[selected].zeros
+ svg.setAttribute('height',h+26)
+ svg.setAttribute('aria-label',$('title').textContent+' at height '+k+' with '+roots.length+' roots counting multiplicity')
+ svg.innerHTML=html
+}
+function draw(){
+ n=+$('n').value;r=+$('r').value;m=+$('m').value
+ $('k').max=n*r-1;k=+$('k').value
+ for(const key of ['n','r','k'])document.getElementById('e'+key).textContent=$(key).value
+ const key=[n,r,n>3?0:k].join('/')
+ if(cache!==key){
+  const half=range(n>3?Math.floor(n*r/2):1).map(i=>sample(n,r,n>3?i+1:k))
+  rows=n>3?range(n*r-1).map(i=>half[Math.min(i,n*r-2-i)]):half
+  cache=key
+ }
+ const {h,counts,zeros}=rows[n>3?k-1:0]
+ $('stage').hidden=$('dilation').hidden=n>3
+ if(n<=3)geometry(n,r,k,m)
+ $('counts').innerHTML=counts.slice(0,5).map((x,i)=>'<span><span class="note">'+i+'× </span>'+(n<=3&&m===i?'<strong>'+x+'</strong>':x)+'</span>').join('')
+ $('poly').textContent=h.length>5?'Ehrhart h*':'h*(t) = '+h.map((v,i)=>i===0?'1':(v===1n?'':v.toString())+'t'+(i>1?sup(i):'')).join(' + ')
+ $('degree').textContent='Degree '+(h.length-1)
+ $('more').hidden=h.length<=5
+ $('coeff').textContent='Coefficients from constant to leading term · '+h.join(', ')
+ $('list').innerHTML=zeros.map(x=>'<li>'+fmt(x)+'</li>').join('')
+ for(const button of cases)button.setAttribute('aria-pressed',button.dataset.case===[n,r,k].join(','))
+ $('roots').textContent=!zeros.length?'Constant polynomial · no roots':zeros[0]===zeros[1]?'Double root at −1':zeros.length<=4?'Roots ≈ '+zeros.map(fmt).join(', '):zeros.length+' distinct negative roots · '+fmt(zeros[0])+' to '+fmt(zeros.at(-1))
+ plot()
+}
+// The URL fragment is a shareable selection, including when hosted under a subpath.
+function setCase(values) {
+ const [a,b,c,d]=values
+ if(![a,b,c,d].every(Number.isInteger)||a<2||a>18||b<1||b>5||c<1||c>=a*b||d<1||d>4)return
+ $('n').value=a
+ $('r').value=b
+ $('k').max=a*b-1
+ $('k').value=c
+ $('m').value=d
+}
+function loadCase(){
+ setCase(location.hash.slice(1).split(',').map(Number))
+ draw()
+}
+function update(){
+ draw()
+ if(location.protocol!=='file:') history.replaceState(null,'','#'+[n,r,k,m].join(','))
+}
+for(const button of cases)button.onclick=()=>{
+ setCase([...button.dataset.case.split(',').map(Number),2])
+ update()
+}
+$('axis').onclick=event=>{
+ if(n<=3)return
+ const box=$('axis').getBoundingClientRect()
+ const row=(event.clientY-box.top-12)/(box.height-50)
+ if(event.clientY-box.top>box.height-26)return
+ $('k').value=1+Math.round(Math.min(1,Math.max(0,row))*(n*r-2))
+ update()
+}
+document.querySelector('main').addEventListener('input',update)
+window.addEventListener('hashchange',loadCase)
+window.addEventListener('resize',()=>plot())
+loadCase()
+</script>
+</body>
+</html>
