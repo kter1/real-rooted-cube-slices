@@ -98,7 +98,7 @@ repository. Their SHA-256 hashes allow comparison across different Git histories
 | Elapsed seconds | 1,158.12 | 1,581.02 |
 | Peak child RSS, GiB | 5.75 | 7.29 |
 
-The second run, performed separately by an AI assistant, includes one additional step
+The second run, performed separately by Claude, includes one additional step
 to fetch the pinned Mathlib cache. Both runs use the same Lean kernel and
 the same proof. The extra run checks reproducibility. Neither run establishes
 priority or substitutes for specialist review.
